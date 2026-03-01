@@ -3,16 +3,20 @@ from src.preprocessing.build_scrip_date_batches import build_batches
 
 from src.network_analysis.build_trade_graph import (
     build_trade_graph,
-    save_graph_visual,
-    build_member_client_graph
+    build_member_client_graph,
+    save_graph_visual   # ⭐ IMPORTANT (missing before)
 )
+
 from src.network_analysis.centrality_metrics import compute_centrality
 from src.network_analysis.cycle_detection import detect_cycles
-
 from src.microstructure.price_volume import price_volume_features
 from src.reasoning_engine.signal_fusion import fuse_signals
 
-from src.risk_scoring.client_risk import compute_client_risk
+from src.risk_scoring.client_risk import (
+    compute_client_risk,
+    compute_member_risk
+)
+
 from src.classification.mechanism_classifier import classify_clients
 from src.explainability.evidence_generator import generate_evidence
 
@@ -20,96 +24,100 @@ from src.explainability.evidence_generator import generate_evidence
 def run_pipeline():
 
     # ==================================================
-    # 1️⃣ LOAD DATA
+    # LOAD DATA
     # ==================================================
     orders, trades, suspicious = load_all_data()
 
-    print("Orders rows:", len(orders))
-    print("Trades rows:", len(trades))
-    print("Unique BUY clients:", trades["Buy Client Code"].nunique())
-    print("Unique SELL clients:", trades["Sell Client Code"].nunique())
+    print("\n===== DATA SUMMARY =====")
+    print("Orders:", len(orders))
+    print("Trades:", len(trades))
+    print("Suspicious entries:", len(suspicious))
 
     # ==================================================
-    # 2️⃣ BUILD SCRIP-DATE BATCHES
+    # BUILD BATCHES
     # ==================================================
     batches = build_batches(orders, trades)
-    print("Total batches created:", len(batches))
+    print("Total batches:", len(batches))
 
     all_results = []
 
     # ==================================================
-    # 3️⃣ PROCESS EACH BATCH
+    # PROCESS EACH BATCH
     # ==================================================
     for key, (o_df, t_df) in batches.items():
 
-        print("\nProcessing batch:", key)
+        print(f"\n===== BATCH {key} =====")
 
-        # -----------------------------
-        # Build trade graph
-        # -----------------------------
+        # ---------- BUILD GRAPH ----------
         G = build_trade_graph(t_df)
+
         print("Nodes:", len(G.nodes()))
         print("Edges:", len(G.edges()))
 
-        # -----------------------------
-        # Save graph (only medium size)
-        # -----------------------------
-        if 10 < len(G.nodes()) < 120:
+        # ---------- CYCLE DETECTION ----------
+        cycle_nodes = detect_cycles(G)
+        print("Cycle nodes detected:", len(cycle_nodes))
+
+        # ---------- SAVE GRAPH (RED NODES) ----------
+        if 10 < len(G.nodes()) < 1200:   # avoid freezing huge graphs
             scrip, date = key
             graph_name = f"{scrip}_{date}"
 
-            print("Saving graph:", graph_name)
-            save_graph_visual(G, graph_name)
-        cycle_nodes = detect_cycles(G)
-        for node in cycle_nodes:
-            neighbors = list(G.neighbors(node))
-            print(f"Cycle node {node} has neighbors: {neighbors}")
-        # -----------------------------
-        # Fast cycle detection
-        # -----------------------------
+            save_graph_visual(
+                G,
+                graph_name,
+                suspicious_nodes=cycle_nodes   # 🔴 RED nodes
+            )
 
-        # -----------------------------
-        # Network metrics
-        # -----------------------------
+        # ---------- CENTRALITY ----------
         centrality = compute_centrality(G)
-        print("Reciprocity:", centrality["reciprocity"])
-        # -----------------------------
-        # Microstructure features
-        # -----------------------------
+
+        reciprocity = centrality.get("reciprocity", 0)
+        if reciprocity is None:
+            reciprocity = 0
+
+        print("Reciprocity:", round(reciprocity, 4))
+
+        # ---------- MICROSTRUCTURE ----------
         micro = price_volume_features(t_df)
 
-        # -----------------------------
-        # Signal fusion
-        # -----------------------------
+        # ---------- SIGNAL FUSION ----------
         signals = fuse_signals(centrality, micro)
 
-        # -----------------------------
-        # Risk scoring
-        # -----------------------------
+        # ---------- RISK ----------
         risk = compute_client_risk(signals)
 
-        # -----------------------------
-        # Classification
-        # -----------------------------
+        # ---------- CLASSIFICATION ----------
         labels = classify_clients(
-    risk,
-    cycle_nodes,
-    sync_scores=micro.get("sync_scores", {})
-)
-        # -----------------------------
-        # Evidence generation
-        # -----------------------------
+            risk,
+            cycle_nodes,
+            sync_scores=micro.get("sync_scores", {})
+        )
+
+        # ---------- EVIDENCE ----------
         evidence = generate_evidence(signals, labels)
 
         all_results.append(evidence)
 
     # ==================================================
-    # FINISH
+    # FINAL SUMMARY
     # ==================================================
-    print("\nPipeline completed.")
-    print("Total batches processed:", len(all_results))
-    G_member = build_member_client_graph(t_df)
+    print("\n===== PIPELINE COMPLETE =====")
+
+    G_member = build_member_client_graph(trades)
+    member_risk = compute_member_risk(G_member, risk)
+
     print("Member-Client links:", len(G_member.edges()))
+
+    print("Top Member Risk:")
+    print(
+        sorted(
+            member_risk.items(),
+            key=lambda x: x[1],
+            reverse=True
+        )[:5]
+    )
+
 
 if __name__ == "__main__":
     run_pipeline()

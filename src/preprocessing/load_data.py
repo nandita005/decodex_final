@@ -2,71 +2,39 @@ import pandas as pd
 import glob
 import os
 
-
 def read_file(path):
-    """Read csv or excel safely"""
 
     ext = os.path.splitext(path)[1].lower()
 
     try:
         if ext == ".csv":
             return pd.read_csv(path)
-
         elif ext in [".xls", ".xlsx"]:
             return pd.read_excel(path)
-
-        else:
-            return None
-
     except Exception as e:
-        print(f"⚠️ Skipping bad file: {path}")
-        print("Reason:", e)
-        return None
+        print("⚠️ Bad file:", path, e)
+
+    return None
 
 
 def load_all_data():
 
-    # -------- ORDERS --------
-    order_files = glob.glob("data/raw/orders/*")
-    orders_list = []
+    def load_folder(path):
+        files = glob.glob(path)
+        dfs = []
 
-    for f in order_files:
-        df = read_file(f)
-        if df is not None:
-            print("Loading order file:", f)
-            orders_list.append(df)
+        for f in files:
+            df = read_file(f)
+            if df is not None:
+                print("Loading:", f)
+                dfs.append(df)
 
-    orders = pd.concat(orders_list, ignore_index=True)
+        return pd.concat(dfs, ignore_index=True) if dfs else pd.DataFrame()
 
+    orders = load_folder("data/raw/orders/*")
+    trades = load_folder("data/raw/trades/*")
+    suspicious = load_folder("data/raw/suspicious_list/*")
 
-    # -------- TRADES --------
-    trade_files = glob.glob("data/raw/trades/*")
-    trades_list = []
-
-    for f in trade_files:
-        df = read_file(f)
-        if df is not None:
-            print("Loading trade file:", f)
-            trades_list.append(df)
-
-    trades = pd.concat(trades_list, ignore_index=True)
-
-
-    # -------- SUSPICIOUS LIST --------
-    suspicious_files = glob.glob("data/raw/suspicious_list/*")
-    suspicious_list = []
-
-    for f in suspicious_files:
-        df = read_file(f)
-        if df is not None:
-            suspicious_list.append(df)
-
-    suspicious = (
-        pd.concat(suspicious_list, ignore_index=True)
-        if suspicious_list else pd.DataFrame()
-    )
-
-    # clean column spaces
     orders.columns = orders.columns.str.strip()
     trades.columns = trades.columns.str.strip()
 

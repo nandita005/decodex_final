@@ -1,0 +1,146 @@
+{
+  "L16WN": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.4284
+  },
+  "E2322": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2789
+  },
+  "Q10SB0092": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2419
+  },
+  "5001": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2395
+  },
+  "Z1999": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2258
+  },
+  "I19012": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2171
+  },
+  "L16G01": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2098
+  },
+  "M15R124": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2096
+  },
+  "7132521": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2089
+  },
+  "62476": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2087
+  },
+  "U6P057": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2086
+  },
+  "I195A023": {
+    "classification": "Low Risk",
+    "evidence_type": [
+      "loop persistence",
+      "reciprocity",
+      "stability check"
+    ],
+    "reason": "Weak structural coordination; limited evidence stability.",
+    "regulatory_rationale": "Not prioritized for escalation due to weaker structural evidence and lower enforcement confidence.",
+    "confidence": "LOW",
+    "final_score": 0.2085
+  }
+}

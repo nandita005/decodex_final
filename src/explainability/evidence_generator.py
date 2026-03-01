@@ -1,28 +1,25 @@
-import json
-import os
+import json, os
 
+def generate_evidence(signals, labels, stage_name="s1"):
 
-def generate_evidence(signals, labels):
+    os.makedirs("outputs/evidence_logs", exist_ok=True)
 
     evidence = {}
 
-    # make sure folder exists
-    os.makedirs("outputs/evidence_logs", exist_ok=True)
+    for c, s in signals.items():
 
-    for client in signals:
+        score = s.get("network_score", 0)
 
-        # safe risk value
-        risk_score = signals.get(client, {}).get("network_score", 0)
-
-        # build evidence entry
-        evidence[client] = {
-            "label": labels.get(client, "Insufficient Evidence"),
-            "network_score": signals.get(client, {}).get("network_score", 0),
-            "evidence_strength": signals.get(client, {}).get("network_score", 0)
+        evidence[c] = {
+            "label": labels.get(c, "Insufficient Evidence"),
+            "network_score": score,
+            "evidence_strength": round(score, 4)
         }
 
-    # save json
-    with open("outputs/evidence_logs/evidence.json", "w") as f:
+    # save with stage name
+    filename = f"outputs/evidence_logs/evidence_{stage_name}.json"
+
+    with open(filename, "w") as f:
         json.dump(evidence, f, indent=2)
 
     return evidence

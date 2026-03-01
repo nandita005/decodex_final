@@ -1,15 +1,11 @@
 def synchronization_score(df):
 
-    if "Buy Time" not in df.columns or "Buy Client Code" not in df.columns:
+    if "Buy Client Code" not in df.columns:
         return {}
 
-    sync_scores = {}
+    counts = df["Buy Client Code"].value_counts()
 
-    for _, row in df.iterrows():
-        client = row["Buy Client Code"]
-        sync_scores[client] = sync_scores.get(client, 0) + 1
-
-    return sync_scores
+    return counts.to_dict()
 
 
 def price_volume_features(trades):

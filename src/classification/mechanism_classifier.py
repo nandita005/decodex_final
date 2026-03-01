@@ -14,27 +14,27 @@ def classify_clients(
 
     for client, r in risk.items():
 
-        rec = reciprocity_scores.get(client, 0)
-        sync = sync_scores.get(client, 0)
-        infra = infra_flags.get(client, False)
+        # default
+        reason = "No strong structural evidence"
 
-        # Circular Trading
         if client in cycle_nodes and r > 0.5:
-            labels[client] = "Circular Trading"
+            reason = "Strong loop + high risk"
+            label = "Circular Trading"
 
-        # Pump & Dump (risk proxy)
         elif r > 0.65:
-            labels[client] = "Pump & Dump Coordination"
+            reason = "High risk score + volume behaviour"
+            label = "Pump & Dump Coordination"
 
-        # Infrastructure-linked
-        elif infra and r > 0.5:
-            labels[client] = "Infrastructure-Linked Coordination"
-
-        # Legitimate High Activity
-        elif r > 0.35 and rec < 0.2:
-            labels[client] = "Legitimate High-Activity Behavior"
+        elif r < 0.05:
+            reason = "Low structural evidence (possible false positive)"
+            label = "Insufficient Evidence"
 
         else:
-            labels[client] = "Insufficient Evidence"
+            label = "Insufficient Evidence"
+
+        labels[client] = label
+
+        # 🔥 THIS PRINTS REASONING IN TERMINAL
+        print(client, "→", label, "| Reason:", reason)
 
     return labels

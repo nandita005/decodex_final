@@ -1,15 +1,13 @@
 import networkx as nx
 
-
 def compute_centrality(G):
 
-    # degree centrality
     degree = nx.degree_centrality(G)
 
-    # reciprocity (global metric)
     reciprocity = nx.reciprocity(G)
+    if reciprocity is None:
+        reciprocity = 0
 
-    # fast approximation
     sample_k = min(50, len(G.nodes()))
 
     betweenness = nx.betweenness_centrality(
