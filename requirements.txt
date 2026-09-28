@@ -1,5 +1,11 @@
-# Project requirements
-pandas
-numpy
-networkx
-scipy
+# Runtime dependencies (pinned to the versions the pipeline was validated with)
+pandas==2.3.3
+numpy==2.4.6
+networkx==3.7
+matplotlib==3.10.9
+xlrd==2.0.2
+openpyxl==3.1.5
+PyYAML==6.0.3
+
+# Testing
+pytest==9.0.3

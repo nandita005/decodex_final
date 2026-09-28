@@ -1,0 +1,11 @@
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Regenerated pipeline artifacts (recreate with `python run_pipeline.py`)
+outputs/**/*.png
+outputs/**/*.csv
+outputs/**/*.json
+outputs/**/*.md
